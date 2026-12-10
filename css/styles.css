@@ -93,7 +93,7 @@
 
 #email-container ion-icon,
 #email-container a {
-    flex-direction: 1 1 0;
+    flex: 1 1 0;
 }
 
 #email-container a {
@@ -138,7 +138,8 @@
     transition: .5s;
     margin: 25px 0;
     padding: 12px 10px;
-    width: 150px;
+    width: 100%;
+    max-width: 300px;
     text-align: center;
     display: flex;
 }
@@ -165,15 +166,14 @@
 }
 
 #skills-container {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px 20px;
     margin-top: 25px;
 }
 
-#skills-box {
-    flex: 1 1 33%;
-    max-width: 33%;
-    margin-bottom: 35px;
+.skills-box {
+    min-width: 0;
 }
 
 .skills-title {
@@ -184,14 +184,27 @@
     border-left: 5px solid var(--main-color);
 }
 
-#skills-box i {
+.skills-description{
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 15px;
+    padding-left: 10px;
+}
+
+.text-only .skills-description {
+    font-size: 18px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.skills-box i {
     font-size: 45px;
     margin-right: 10px;
 }
 
 /* Mobile */
 
-@media(max-width: 450px) {
+@media(max-width: 768px) {
 
     #container {
         flex-direction: column;
@@ -207,7 +220,7 @@
         display: none;
     }
 
-    #bio-conainer p {
+    #bio-container p {
         max-width: 60%;
         margin: 10px auto;
     }
@@ -227,14 +240,11 @@
         margin: 20px auto;
     }
 
-    #skills-box {
-        flex: 1 1 100%;
-        max-width: 100%;
-        margin-bottom: 40px;
-        text-align: left;
+    #skills-container {
+    	grid-template-columns: 1fr;
     }
 
-    #skills-box i {
-        font-size: 60px;
+    .skills-box {
+    	text-align: left;
     }
 }
